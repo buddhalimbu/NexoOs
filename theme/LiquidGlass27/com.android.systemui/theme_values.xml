@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MIUI_Theme_Values template="LightTemplate">
+  <color name="notification_bg_color" >#6B0A1A20</color>
+  <color name="notification_primary_text_color_light" >#FFFFFFFF</color>
+  <color name="notification_secondary_text_color_light" >#CCFFFFFF</color>
+  <color name="notification_action_text_color" >#FFFFFFFF</color>
+  <color name="notification_time_color" >#B3FFFFFF</color>
+  <color name="notification_action_bg_color" >#26FFFFFF</color>
+  <color name="notification_heads_up_bg_stroke_color" >#66FFFFFF</color>
+  <color name="notification_progress_horizontal_progress_color" >#FF4CC9F0</color>
+  <color name="notification_progress_horizontal_bg_color" >#33FFFFFF</color>
+  <color name="notification_modal_ok_btn_blend_color" >#FF4CC9F0</color>
+  <color name="qs_control_header_clock_color" >#FFFFFFFF</color>
+  <color name="qs_control_header_date_color" >#E6FFFFFF</color>
+  <color name="control_center_detail_title_text_color" >#FFFFFFFF</color>
+  <color name="control_center_detail_item_title_text_color_n" >#FFFFFFFF</color>
+  <color name="control_center_detail_item_title_text_color_s" >#FFFFFFFF</color>
+  <color name="control_center_detail_item_summary_text_color_n" >#B3FFFFFF</color>
+  <color name="control_center_detail_item_summary_text_color_s" >#B3FFFFFF</color>
+  <color name="control_center_detail_item_selectable_background_color_s" >#FF4CC9F0</color>
+  <color name="control_center_detail_item_selectable_background_color_n" >#26FFFFFF</color>
+  <color name="control_center_detail_button_background_color_n" >#26FFFFFF</color>
+  <color name="control_center_detail_button_text_color" >#FFFFFFFF</color>
+  <color name="recent_tick_anim_color" >#FF4CC9F0</color>
+</MIUI_Theme_Values>

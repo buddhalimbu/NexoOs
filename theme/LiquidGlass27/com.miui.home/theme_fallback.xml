@@ -1,0 +1,4 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<MIUI_Theme_Values>
+    <drawable name="bg_search_bar_dark.9.png">bg_search_bar_light.9.png</drawable>
+</MIUI_Theme_Values>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MIUI_Theme_Values template="LightTemplate">
+  <color name="icon_title_text_light" >#FFFFFFFF</color>
+  <color name="icon_title_text_dark" >#FFFFFFFF</color>
+  <color name="icon_message_text" >#FFFFFFFF</color>
+  <color name="icon_notification_message_bg_color" >#FFFF3B30</color>
+  <color name="task_manager_text" >#FFFFFFFF</color>
+  <color name="recent_tick_anim_color" >#FF4CC9F0</color>
+  <color name="miuix_color_blue_light_primary_default" >#FF4CC9F0</color>
+</MIUI_Theme_Values>

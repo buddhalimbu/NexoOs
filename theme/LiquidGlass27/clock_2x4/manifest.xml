@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid Glass 27: curved clear-glass clock widget (2x4). bg.png is the glass panel.
+     Layered DateTime text (shadow + body + top highlight) gives the numerals a glassy edge. -->
+<Clock version="1" screenWidth="1080" width="1080" height="520" frameRate="1" useVariableUpdater="DateTime.Minute,Battery">
+    <Var name="vw" expression="#view_width" />
+    <Var name="vh" expression="#view_height" />
+    <Var name="vis" expression="gt(#view_width,0)*gt(#view_height,0)" />
+    <!-- glassText: 255 = solid white numerals, lower = more see-through -->
+    <Var name="glassText" expression="232" />
+    <VariableBinders>
+        <ContentProviderBinder name="WeatherService" uri="content://weather/actualWeatherData/1" columns="city_name,weather_type,description,temperature,tmphighs,tmplows" countName="hasweather">
+            <Variable name="w_city" type="string" column="city_name"/>
+            <Variable name="w_desc" type="string" column="description"/>
+            <Variable name="w_tem" type="string" column="temperature"/>
+        </ContentProviderBinder>
+    </VariableBinders>
+    <Image name="bg" x="0" y="0" w="#vw" h="#vh" src="bg.png" visibility="#vis" />
+    <DateTime name="timeShadow" x="(#vw)*0.5" y="(#vh)*0.13+4" align="center" color="#FF0A1A20" alpha="70" size="(#vh)*0.44" formatExp="ifelse(#time_format,'HH:mm','hh:mm')" visibility="#vis" />
+    <DateTime name="time" x="(#vw)*0.5" y="(#vh)*0.13" align="center" color="#FFFFFFFF" alpha="#glassText" size="(#vh)*0.44" formatExp="ifelse(#time_format,'HH:mm','hh:mm')" visibility="#vis" />
+    <DateTime name="timeEdge" x="(#vw)*0.5" y="(#vh)*0.13-2" align="center" color="#FFEAF8FF" alpha="60" size="(#vh)*0.44" formatExp="ifelse(#time_format,'HH:mm','hh:mm')" visibility="#vis" />
+    <DateTime name="date" x="(#vw)*0.47" y="(#vh)*0.70" align="right" color="#FFFFFFFF" alpha="240" size="(#vh)*0.085" formatExp="'EEEE, d MMM'" visibility="#vis" />
+    <Text name="temp" x="(#vw)*0.53" y="(#vh)*0.70" align="left" color="#FFFFFFFF" alpha="240" size="(#vh)*0.085" textExp="@w_tem+'°  '+@w_city" visibility="#vis" />
+    <Button name="open" x="0" y="0" w="#vw" h="#vh" visibility="#vis">
+        <Triggers>
+            <Trigger action="up">
+                <IntentCommand action="android.intent.action.MAIN" category="android.intent.category.LAUNCHER" package="com.android.deskclock" />
+            </Trigger>
+        </Triggers>
+    </Button>
+    <ExternalCommands>
+        <Trigger action="init">
+            <BinderCommand name="WeatherService" command="refresh" />
+        </Trigger>
+        <Trigger action="resume">
+            <BinderCommand name="WeatherService" command="refresh" />
+        </Trigger>
+    </ExternalCommands>
+</Clock>

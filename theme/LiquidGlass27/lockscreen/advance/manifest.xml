@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Liquid Glass 27 lock screen.
+     Swap the wallpaper: replace art/bg.jpg (1080 x 2400).
+     Glass strength: change the numbers in the "easy settings" Vars below.
+     Notification cards on the lock screen are drawn by HyperOS itself (see com.android.systemui). -->
+<Lockscreen version="2" screenWidth="1080" frameRate="60" useHardwareCanvas="true" useVariableUpdater="DateTime.Second" displayDesktop="false" transparentSurface="true">
+    <!-- ===== easy settings ===== -->
+    <!-- clockAlpha: 255 = solid white clock, ~200 = clearer glass -->
+    <Var name="clockAlpha" expression="236"/>
+    <!-- edgeAlpha: bright top edge on the clock digits (0 = off) -->
+    <Var name="edgeAlpha" expression="70"/>
+    <!-- glassAlpha: strength of the glass pill and buttons (255 = as drawn, 160 = fainter) -->
+    <Var name="glassAlpha" expression="255"/>
+
+    <Var name="liftR" expression="ifelse(gt(#touch_begin_y-#touch_y,8)*lt(abs(#touch_x-#touch_begin_x),44),min(#touch_begin_y-#touch_y,320),0)"/>
+    <Var name="uS" expression="min(1,(#liftR/320))"/>
+    <Var name="uY" expression="(#uS*260)"/>
+    <Var name="hintA">
+        <VariableAnimation loop="true">
+            <Item value="0" time="0"/>
+            <Item value="1" time="1500" easeType="SineEaseInOut"/>
+            <Item value="0" time="3000" easeType="SineEaseInOut"/>
+        </VariableAnimation>
+    </Var>
+
+    <VariableBinders>
+        <ContentProviderBinder name="WeatherService" uri="content://weather/actualWeatherData/1" columns="city_name,weather_type,description,temperature,tmphighs,tmplows" countName="hasweather">
+            <Variable name="w_city" type="string" column="city_name"/>
+            <Variable name="w_desc" type="string" column="description"/>
+            <Variable name="w_tem" type="string" column="temperature"/>
+        </ContentProviderBinder>
+    </VariableBinders>
+
+    <ExternalCommands>
+        <Trigger action="init">
+            <BinderCommand name="WeatherService" command="refresh"/>
+        </Trigger>
+        <Trigger action="resume">
+            <BinderCommand name="WeatherService" command="refresh"/>
+        </Trigger>
+    </ExternalCommands>
+
+    <Unlocker name="unlock" haptic="false">
+        <StartPoint x="0" y="120" w="1080" h="2280"/>
+        <EndPoint x="0" y="-2400" w="1080" h="2280">
+            <Path tolerance="1300">
+                <Position x="0" y="0"/>
+                <Position x="0" y="-2400"/>
+            </Path>
+        </EndPoint>
+    </Unlocker>
+
+    <Image name="bg" x="0" y="0" w="1080" h="2400" src="art/bg.jpg"/>
+
+    <!-- large glass clock: soft shadow, white body, bright cyan-white top edge -->
+    <DateTime name="timeShadow" x="(#screen_width/2)" y="(206-#uY)" align="center" size="250" color="#FF06141A" alpha="(64-#uS*40)" formatExp="ifelse(#time_format,'HH:mm','hh:mm')"/>
+    <DateTime name="time" x="(#screen_width/2)" y="(200-#uY)" align="center" size="250" color="#FFFFFFFF" alpha="(#clockAlpha-#uS*120)" formatExp="ifelse(#time_format,'HH:mm','hh:mm')"/>
+    <DateTime name="timeEdge" x="(#screen_width/2)" y="(197-#uY)" align="center" size="250" color="#FFEAF8FF" alpha="(#edgeAlpha*(1-#uS))" formatExp="ifelse(#time_format,'HH:mm','hh:mm')"/>
+    <DateTime name="date" x="(#screen_width/2)" y="(470-#uY*0.95)" align="center" size="46" color="#FFFFFFFF" alpha="(240-#uS*130)" formatExp="'EEEE, d MMM'"/>
+
+    <!-- date + weather glass pill -->
+    <Image name="pill" x="300" y="(560-#uY*0.9)" w="480" h="104" src="art/pill.png" alpha="(#glassAlpha-#uS*120)"/>
+    <Text name="wTem" x="(#screen_width/2)" y="(588-#uY*0.9)" align="center" size="38" color="#FFFFFFFF" alpha="(240-#uS*120)" textExp="@w_tem+'°  '+@w_desc"/>
+
+    <Text name="hint" x="(#screen_width/2)" y="2250" align="center" color="#FFFFFFFF" size="26" alpha="((150+#hintA*80)*max(0,(1-#uS*2)))" text="Swipe up to unlock"/>
+
+    <!-- bottom glass shortcuts -->
+    <Image name="torchGlass" x="84" y="2064" w="132" h="132" src="art/circle.png" alpha="(#glassAlpha-#uS*200)"/>
+    <Image name="torchIco" x="114" y="2094" w="72" h="72" src="art/torch.png" alpha="(250-#uS*180)"/>
+    <Image name="camGlass" x="864" y="2064" w="132" h="132" src="art/circle.png" alpha="(#glassAlpha-#uS*200)"/>
+    <Image name="camIco" x="894" y="2094" w="72" h="72" src="art/camera.png" alpha="(250-#uS*180)"/>
+
+    <Button name="btnTorch" x="58" y="2038" w="184" h="184" haptic="false" interceptTouch="false">
+        <Triggers>
+            <Trigger action="up" condition="lt(abs(#touch_x-#touch_begin_x),32)*lt(abs(#touch_y-#touch_begin_y),32)">
+                <IntentCommand action="miui.intent.action.TOGGLE_TORCH" broadcast="true">
+                    <Extra name="miui.intent.extra.IS_TOGGLE" type="boolean" expression="1"/>
+                </IntentCommand>
+            </Trigger>
+        </Triggers>
+    </Button>
+
+    <Button name="btnCamera" x="838" y="2038" w="184" h="184" haptic="false" interceptTouch="false">
+        <Triggers>
+            <Trigger action="up" condition="lt(abs(#touch_x-#touch_begin_x),32)*lt(abs(#touch_y-#touch_begin_y),32)">
+                <IntentCommand action="android.media.action.STILL_IMAGE_CAMERA_SECURE" package="com.android.camera" class="com.android.camera.Camera">
+                    <Extra name="StartActivityWhenLocked" type="boolean" expression="1"/>
+                </IntentCommand>
+            </Trigger>
+        </Triggers>
+    </Button>
+</Lockscreen>

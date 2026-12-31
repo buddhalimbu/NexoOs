@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<MIUI_Theme_Values>
+    <drawable name="miuix_appcompat_window_bg_light.9.png">miuix_appcompat_settings_window_bg_light.9.png</drawable>
+    <drawable name="miuix_preference_card_page_background_light.9.png">miuix_appcompat_settings_window_bg_light.9.png</drawable>
+    <drawable name="new_device_card_back_ground.9.png">miuix_preference_card_group_background_light.9.png</drawable>
+</MIUI_Theme_Values>

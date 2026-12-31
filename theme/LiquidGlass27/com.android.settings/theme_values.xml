@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MIUI_Theme_Values template="LightTemplate">
+  <color name="miuix_preference_primary_text_color_light" >#FFFFFFFF</color>
+  <color name="miuix_preference_primary_text_color_disable_light" >#66FFFFFF</color>
+  <color name="miuix_appcompat_list_text_color_normal_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_list_secondary_text_color_normal_light" >#B3FFFFFF</color>
+  <color name="list_secondary_text_color_normal_light" >#B3FFFFFF</color>
+  <color name="miuix_appcompat_action_bar_title_text_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_action_bar_subtitle_text_light" >#B3FFFFFF</color>
+  <color name="miuix_appcompat_action_title_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_edit_text_search_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_edit_text_search_hint_color_light" >#99FFFFFF</color>
+  <color name="miuix_appcompat_arrow_right_normal_fill_color_light" >#99FFFFFF</color>
+  <color name="miuix_appcompat_arrow_right_pressed_fill_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_checked_text_light" >#FF4CC9F0</color>
+  <color name="search_result_highlight" >#FF4CC9F0</color>
+  <color name="miuix_preference_card_group_background_color_light" >#1AFFFFFF</color>
+  <color name="card_view_background_color" >#1AFFFFFF</color>
+  <color name="list_card_background" >#00000000</color>
+  <color name="miuix_appcompat_sliding_button_bar_on_light" >#FF4CC9F0</color>
+  <color name="miuix_appcompat_sliding_button_bar_off_normal_color_light" >#33FFFFFF</color>
+  <color name="miuix_appcompat_sliding_button_bar_off_disabled_color_light" >#1AFFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_on_normal_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_on_pressed_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_off_normal_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_off_pressed_color_light" >#FFFFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_on_disable_color_light" >#B3FFFFFF</color>
+  <color name="miuix_appcompat_sliding_btn_slider_off_disable_color_light" >#B3FFFFFF</color>
+</MIUI_Theme_Values>

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MIUI-Theme>
+	<title>Liquid Glass 27</title>
+	<designer>Limbu</designer>
+	<author>Limbu</author>
+	<version>1.0</version>
+	<uiVersion>17</uiVersion>
+	<editorVersion>2.0.8</editorVersion>
+	<resourceType>theme</resourceType>
+	<description>Clear liquid glass theme: thin bright glass edges, vivid glossy icons, a glass clock widget, a glass lock screen clock and an ocean and black sand wallpaper.</description>
+	<moduleVersion>com.android.settings:0.0.2;com.android.systemui:0.0.2;com.miui.home:0.0.2;miui.systemui.plugin:0.0.2;framework-res:0.0.2;</moduleVersion>
+	<miuiAdapterVersion>3.3</miuiAdapterVersion>
+</MIUI-Theme>

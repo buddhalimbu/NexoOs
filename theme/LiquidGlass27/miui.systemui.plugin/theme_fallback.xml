@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<MIUI_Theme_Values>
+    <drawable name="qs_card_wifi_background_disabled.9.png">qs_card_cell_background_disabled.9.png</drawable>
+    <drawable name="qs_card_wifi_background_enabled.9.png">qs_card_cell_background_enabled.9.png</drawable>
+</MIUI_Theme_Values>
